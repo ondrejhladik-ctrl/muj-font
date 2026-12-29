@@ -109,24 +109,13 @@
       visibility: visible;
       transform: translateY(0);
     }
-    .hero-bottom {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 32px;
-    }
-    .hero-bottom p {
-      margin: 0;
-      font-family: var(--display);
-      font-size: clamp(28px, 4vw, 48px);
-      font-weight: 400;
-      letter-spacing: -0.04em;
-      line-height: 1.05;
-    }
     .download-link {
-      flex-shrink: 0;
-      font-size: 13px;
+      display: inline-block;
+      margin-top: clamp(36px, 6vw, 64px);
+      font-size: clamp(32px, 5vw, 64px);
       font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
       text-decoration: none;
     }
 
@@ -134,7 +123,6 @@
       .site-header, main { padding-left: 20px; padding-right: 20px; }
       .alphabet { gap: 22px 14px; }
       .alphabet-letter { font-size: clamp(34px, 9vw, 56px); }
-      .hero-bottom { align-items: flex-start; flex-direction: column; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition-duration: .01ms !important; }
@@ -155,10 +143,7 @@
       <div class="alphabet" id="alphabet" aria-hidden="true">
         <span class="alphabet-letter">A</span><span class="alphabet-letter">B</span><span class="alphabet-letter">C</span><span class="alphabet-letter">D</span><span class="alphabet-letter">E</span><span class="alphabet-letter">F</span><span class="alphabet-letter">G</span><span class="alphabet-letter">H</span><span class="alphabet-letter">I</span><span class="alphabet-letter">J</span><span class="alphabet-letter">K</span><span class="alphabet-letter">L</span><span class="alphabet-letter">M</span><span class="alphabet-letter">N</span><span class="alphabet-letter">O</span><span class="alphabet-letter">P</span><span class="alphabet-letter">Q</span><span class="alphabet-letter">R</span><span class="alphabet-letter">S</span><span class="alphabet-letter">T</span><span class="alphabet-letter">U</span><span class="alphabet-letter">V</span><span class="alphabet-letter">W</span><span class="alphabet-letter">X</span><span class="alphabet-letter">Y</span><span class="alphabet-letter">Z</span>
       </div>
-      <div class="hero-bottom">
-        <p>Vlastní písmo.<br>Česká diakritika.</p>
-        <a class="download-link" href="MERKU-font.zip" download>STÁHNOUT FONT</a>
-      </div>
+      <a class="download-link" href="MERKU-font.zip" download>STÁHNOUT FONT</a>
     </section>
   </main>
 
