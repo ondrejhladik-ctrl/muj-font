@@ -9,7 +9,7 @@ def full(n):
     for r,dx,dy in g['refs']: cs+=[[{k:([q[k][0]+dx,q[k][1]+dy] if q[k] else None) for k in q} for q in c] for c in full(r)]
     return cs
 for e in('otf','ttf'):
-    f=ImageFont.truetype('out/build/MujFont-Regular.'+e,300,layout_engine=ImageFont.Layout.BASIC); bad=[];n=0
+    f=ImageFont.truetype('out/build/Merkura-Regular.'+e,300,layout_engine=ImageFont.Layout.BASIC); bad=[];n=0
     for nme,g in G.items():
         if not g['uni']: continue
         n+=1; im=Image.new('1',(480,460),0)

@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="MERKU — vlastní písmo. Animovaná abeceda a stažení fontu.">
+  <meta name="description" content="MERKURA — vlastní písmo. Animovaná abeceda a stažení fontu.">
   <meta name="theme-color" content="#ffffff">
-  <title>MERKU — Můj font</title>
-  <link rel="preload" href="MujFont-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <title>MERKURA — vlastní písmo</title>
+  <link rel="preload" href="Merkura-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     @font-face {
-      font-family: "MERKU";
-      src: url("MujFont-Regular.woff2") format("woff2"),
-           url("MujFont-Regular.ttf") format("truetype"),
-           url("MujFont-Regular.otf") format("opentype");
+      font-family: "MERKURA";
+      src: url("Merkura-Regular.woff2") format("woff2"),
+           url("Merkura-Regular.ttf") format("truetype"),
+           url("Merkura-Regular.otf") format("opentype");
       font-style: normal;
       font-weight: 400;
       font-display: swap;
@@ -21,7 +21,7 @@
     :root {
       --black: #000000;
       --white: #ffffff;
-      --display: "MERKU", "Arial Black", Arial, sans-serif;
+      --display: "MERKURA", "Arial Black", Arial, sans-serif;
       --ui: Arial, Helvetica, sans-serif;
     }
 
@@ -109,6 +109,21 @@
       visibility: visible;
       transform: translateY(0);
     }
+    .glyph-section { margin-top: clamp(56px, 8vw, 96px); }
+    .glyph-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px 24px;
+      margin-top: 30px;
+    }
+    .glyph {
+      display: inline-block;
+      font-family: var(--display);
+      font-size: clamp(28px, 4vw, 48px);
+      line-height: 1;
+    }
+    .glyph-space { font-family: var(--ui); font-size: 24px; }
     .download-link {
       display: block;
       width: fit-content;
@@ -134,18 +149,22 @@
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="#main">MUJ FONT</a>
-    <a class="header-link" href="MERKU-font.zip" download>STÁHNOUT FONT</a>
+    <a class="brand" href="#main">MERKURA</a>
+    <a class="header-link" href="MERKURA-font.zip" download>STÁHNOUT FONT</a>
   </header>
 
   <main id="main">
     <section aria-labelledby="page-title">
-      <h1 class="sr-only" id="page-title">MERKU — Můj font</h1>
-      <p class="hero-label">MERKU / A–Z</p>
+      <h1 class="sr-only" id="page-title">MERKURA — vlastní písmo</h1>
+      <p class="hero-label">MERKURA / A–Z</p>
       <div class="alphabet" id="alphabet" aria-hidden="true">
         <span class="alphabet-letter">A</span><span class="alphabet-letter">B</span><span class="alphabet-letter">C</span><span class="alphabet-letter">D</span><span class="alphabet-letter">E</span><span class="alphabet-letter">F</span><span class="alphabet-letter">G</span><span class="alphabet-letter">H</span><span class="alphabet-letter">I</span><span class="alphabet-letter">J</span><span class="alphabet-letter">K</span><span class="alphabet-letter">L</span><span class="alphabet-letter">M</span><span class="alphabet-letter">N</span><span class="alphabet-letter">O</span><span class="alphabet-letter">P</span><span class="alphabet-letter">Q</span><span class="alphabet-letter">R</span><span class="alphabet-letter">S</span><span class="alphabet-letter">T</span><span class="alphabet-letter">U</span><span class="alphabet-letter">V</span><span class="alphabet-letter">W</span><span class="alphabet-letter">X</span><span class="alphabet-letter">Y</span><span class="alphabet-letter">Z</span>
       </div>
-      <a class="download-link" href="MERKU-font.zip" download>STÁHNOUT FONT</a>
+      <div class="glyph-section" aria-labelledby="glyphs-title">
+        <p class="hero-label" id="glyphs-title">VŠECHNY ZNAKY</p>
+        <div class="glyph-grid" id="glyph-grid" aria-label="Všechny znaky fontu MERKURA"></div>
+      </div>
+      <a class="download-link" href="MERKURA-font.zip" download>STÁHNOUT FONT</a>
     </section>
   </main>
 
@@ -194,6 +213,18 @@
         else playAlphabet();
       });
     }
+    // Všechny kódované znaky z fontu MERKURA.
+    const glyphCodePoints = [65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,97,98,99,100,101,102,103,104,305,105,567,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,33,46,44,40,41,123,125,180,96,711,710,730,168,729,733,193,268,270,201,282,205,327,211,344,352,356,218,366,221,381,196,313,340,212,203,207,214,220,376,192,200,204,210,217,194,202,206,219,336,368,262,323,346,377,379,197,266,288,278,7808,7810,7812,372,374,7822,7922,348,284,264,225,269,233,283,237,328,243,345,353,250,367,253,382,228,314,341,244,235,239,246,252,255,224,232,236,242,249,226,234,238,251,337,369,263,324,347,378,380,229,267,279,7809,7811,7813,373,375,7823,7923,349,265,271,357,318,317,304,58,59,8230,183,8226,45,173,8211,8212,95,161,39,34,8217,8221,8216,8220,8218,8222,48,49,50,51,52,53,54,55,56,57,63,191,43,61,60,62,215,47,124,37,91,93,32,160];
+    const glyphGrid = document.querySelector('#glyph-grid');
+    glyphCodePoints.forEach((code) => {
+      const glyph = document.createElement('span');
+      const isSpace = code === 32 || code === 160;
+      glyph.className = 'glyph' + (isSpace ? ' glyph-space' : '');
+      glyph.textContent = isSpace ? '␣' : String.fromCodePoint(code);
+      glyph.title = 'U+' + code.toString(16).toUpperCase().padStart(4, '0') +
+        (code === 32 ? ' — mezera' : code === 160 ? ' — nezalomovaná mezera' : '');
+      glyphGrid.appendChild(glyph);
+    });
   </script>
 </body>
 </html>
